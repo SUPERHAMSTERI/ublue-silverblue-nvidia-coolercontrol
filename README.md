@@ -1,5 +1,5 @@
 # This repo is not for you
-Sure, you can run this image, but really? Please, don't get your images from random guy from internet.
+Sure, you can run this image, but really? Please, don't get your images from random guy from internet. [Use original template instead](https://github.com/ublue-os/image-template).
 
 # image-template
 
