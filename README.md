@@ -1,3 +1,6 @@
+# This repo is not for you
+Sure, you can run this image, but really? Please, don't get your images from random guy from internet.
+
 # image-template
 
 This repository is meant to be a template for building your own custom [bootc](https://github.com/bootc-dev/bootc) image. This template is the recommended way to make customizations to any image published by the Universal Blue Project.
