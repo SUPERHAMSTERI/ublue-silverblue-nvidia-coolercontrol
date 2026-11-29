@@ -17,11 +17,12 @@ COPY system_files /system_files
 FROM ghcr.io/ublue-os/akmods-nvidia-lts:main-45 AS nvidia-akmods
 FROM ghcr.io/ublue-os/silverblue-main:latest
 
-RUN --mount=type=bind,from=nvidia-akmods,source=/rpms,dst=/tmp/akmods-rpms \
-    /tmp/akmods-rpms/ublue-os/nvidia-install.sh
-
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
-    /ctx/build.sh \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    --mount=type=bind,from=nvidia-akmods,source=/rpms,target=/tmp/akmods-rpms \
+    /ctx/build.sh
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
