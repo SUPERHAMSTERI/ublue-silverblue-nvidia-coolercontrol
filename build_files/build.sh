@@ -24,4 +24,34 @@ dnf5 install -y tmux
 
 #### Example for enabling a System Unit File
 
-systemctl enable podman.socket
+# systemctl enable podman.socket
+
+
+#!/bin/bash
+set -ouex pipefail
+
+# Gaze-repo
+cat <<'EOF' > /etc/yum.repos.d/gundulabs.repo
+[gundulabs]
+name=Gundu Labs
+baseurl=https://packages.gundulabs.com/rpm/fedora/$releasever/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.gundulabs.com/keys/gundulabs-repo.asc
+EOF
+
+# CoolerControl COPR
+dnf5 -y copr enable codifryed/CoolerControl
+
+# Asennus
+dnf5 -y install coolercontrol gaze gaze-gui gaze-gnome-extension
+
+dnf5 -y copr disable codifryed/CoolerControl
+rm -f /etc/yum.repos.d/gundulabs.repo
+
+# Palvelut päälle
+systemctl enable coolercontrold.service gazed.service podman.socket
+
+# Tulosta Nvidia-ajurin versio build-lokiin tarkistusta varten
+rpm -qa | grep -i nvidia || true
